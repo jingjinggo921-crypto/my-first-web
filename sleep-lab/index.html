@@ -242,7 +242,7 @@ function tone(){if(!sound)return;try{audio=audio||new(window.AudioContext||windo
 const GIFT_IDS=[0,2,3,4,6];
 const THEME=["聖誕樹","槲寄生","拐杖糖","雪人","雪花","薑餅人","麋鹿"];
 function gift(c,i){
-const id="gift"+i,open=done.has(i),palette=[["#a4f0b9","#247b64","#143d46"],["#ffd0d6","#bc4c72","#652c56"],["#fff4cf","#dc5774","#7e314e"],["#e5fcff","#80b7e8","#3f609f"],["#e6d0ff","#9178df","#453b99"],["#ffdb9a","#c17a4d","#764037"],["#ffd7aa","#a4668d","#542e67"]][i];
+const id="gift"+i,open=done.has(GIFT_IDS.indexOf(i)),palette=[["#a4f0b9","#247b64","#143d46"],["#ffd0d6","#bc4c72","#652c56"],["#fff4cf","#dc5774","#7e314e"],["#e5fcff","#80b7e8","#3f609f"],["#e6d0ff","#9178df","#453b99"],["#ffdb9a","#c17a4d","#764037"],["#ffd7aa","#a4668d","#542e67"]][i];
 const gold="url(#"+id+"g)",fill="url(#"+id+"p)",dark=palette[2],light=palette[0];
 const defs='<defs><linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7ce"/><stop offset=".4" stop-color="#eabb66"/><stop offset=".7" stop-color="#a56c3d"/><stop offset="1" stop-color="#ffdb8c"/></linearGradient><linearGradient id="'+id+'p" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="'+light+'"/><stop offset=".32" stop-color="'+palette[1]+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient><radialGradient id="'+id+'halo"><stop stop-color="'+light+'" stop-opacity=".38"/><stop offset="1" stop-color="'+light+'" stop-opacity="0"/></radialGradient></defs>';
 const star=(x,y,s)=>'<path d="M'+x+' '+(y-s)+'l'+s*.28+' '+s*.72+' '+s*.72+' '+s*.28+'-'+s*.72+' '+s*.28+'-'+s*.28+' '+s*.72+'-'+s*.28+'-'+s*.72+'-'+s*.72+'-'+s*.28+' '+s*.72+'-'+s*.28+'z" fill="#fff0ba"/>';
