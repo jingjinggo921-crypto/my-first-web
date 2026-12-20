@@ -357,7 +357,7 @@ function fitScreenText(){
    test.selectNodeContents(el);
    let w=test.getBoundingClientRect().width;
    if(el.scrollWidth>el.clientWidth&&el.clientWidth>0)w=Math.max(w,el.scrollWidth);
-   if(w>available+1){el.style.fontSize=Math.max(10,Math.floor(max*available/w*.97))+"px"}
+   if(w>available+1){el.style.setProperty("font-size",Math.max(10,Math.floor(max*available/w*.97))+"px","important")}
  });
 }
 function fitSoon(){if(typeof requestAnimationFrame==="function")requestAnimationFrame(fitScreenText)}
@@ -440,6 +440,7 @@ $("reset").onclick=()=>{if(confirm("重新開始？已解鎖進度將清除，�
 $("sound").onclick=()=>{sound=!sound;$("sound").textContent="音效："+(sound?"開":"關");if(sound)tone()};
 $("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert("此瀏覽器不支援全螢幕，可使用瀏覽器的全螢幕或橫向模式。")}catch(e){alert("此裝置目前無法進入全螢幕。")}};
 window.addEventListener("resize",fitSoon);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSoon);
 document.addEventListener("fullscreenchange",()=>{fitSoon();$("full").textContent=document.fullscreenElement?"退出全螢幕":"全螢幕"});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&mode!=="home"&&!document.fullscreenElement)home()});
 shuffle();home();
